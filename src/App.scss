@@ -1,0 +1,243 @@
+// Import Backpack design tokens & mixins from the standalone bpk-mixins package.
+// This pulls in all variables from @skyscanner/bpk-foundations-web automatically.
+@import '~bpk-mixins/src/bonds';
+@import '~bpk-mixins/src/mixins/shadows';
+@import '~bpk-mixins/src/mixins/breakpoints';
+
+// ---------------------------------------------------------------------------
+// Layout container — constrains content to a readable max-width
+// ---------------------------------------------------------------------------
+@mixin container {
+  max-width: $bpk-breakpoint-desktop;
+  margin: 0 auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+// ---------------------------------------------------------------------------
+// App root
+// ---------------------------------------------------------------------------
+.App {
+  min-height: 100vh;
+  background-color: $bpk-canvas-contrast-day;
+
+  // --- Header ---
+  &__header {
+    padding: 2.5rem 1.5rem 2rem;
+    background-color: $bpk-surface-hero-day;
+    color: $bpk-text-on-dark-day;
+
+    @include bpk-box-shadow-sm;
+
+    @include bpk-breakpoint-mobile {
+      padding: 1.5rem 1rem 1.25rem;
+    }
+  }
+
+  &__header-inner {
+    @include container;
+    text-align: left;
+  }
+
+  &__heading {
+    margin: 0 0 0.25rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  &__subheading {
+    margin: 0;
+    opacity: 0.85;
+    font-size: 1rem;
+  }
+
+  // --- Main content card ---
+  &__main {
+    background-color: $bpk-canvas-day;
+    margin: 1.5rem auto;
+    padding: 2rem;
+    border-radius: $bpk-border-radius-sm;
+    max-width: 40rem; // ~640px — keeps content compact and readable
+
+    @include bpk-box-shadow-lg;
+
+    @include bpk-breakpoint-mobile {
+      margin: 0;
+      padding: 1rem;
+      border-radius: 0;
+      box-shadow: none;
+    }
+  }
+
+  // --- Sections — consistent vertical rhythm ---
+  &__section {
+    margin-bottom: 1.75rem;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  &__section-title {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    margin: 0 0 0.75rem;
+    color: $bpk-text-on-light-day;
+    font-weight: 600;
+    text-align: left;
+  }
+
+  &__section-icon {
+    fill: $bpk-core-accent-day;
+    flex-shrink: 0;
+  }
+
+  // --- Instruction text ---
+  &__text {
+    margin-bottom: 1.25rem;
+    color: $bpk-text-on-light-day;
+  }
+
+  // --- Segmented control wrapper ---
+  &__segmented-wrapper {
+    max-width: 16rem;
+  }
+
+  // --- Route display ---
+  &__route {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1.25rem 1rem;
+    border: 1px solid $bpk-surface-highlight-day;
+    border-radius: $bpk-border-radius-sm;
+    background-color: $bpk-surface-low-contrast-day;
+  }
+
+  &__route-city {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 4rem;
+  }
+
+  &__route-code {
+    font-weight: 700;
+    color: $bpk-core-accent-day;
+  }
+
+  &__route-name {
+    color: $bpk-text-on-light-day;
+    margin-top: 0.125rem;
+  }
+
+  &__route-arrow {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    flex: 1;
+    max-width: 10rem;
+  }
+
+  &__route-line {
+    flex: 1;
+    height: 1px;
+    background-color: $bpk-surface-highlight-day;
+  }
+
+  &__route-icon {
+    font-size: 1.25rem;
+    color: $bpk-core-accent-day;
+    line-height: 1;
+  }
+
+  // --- Calendar wrapper ---
+  &__calendar-container {
+    display: flex;
+    justify-content: center;
+  }
+
+  // --- Flight summary card ---
+  &__summary-card {
+    border: 1px solid $bpk-surface-highlight-day;
+    text-align: left;
+  }
+
+  &__summary-title {
+    margin: 0 0 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid $bpk-surface-highlight-day;
+    font-weight: 600;
+    color: $bpk-text-on-light-day;
+  }
+
+  &__summary-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+
+    &--price {
+      margin-top: 0.5rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid $bpk-surface-highlight-day;
+    }
+  }
+
+  &__summary-label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: $bpk-text-on-light-day;
+    opacity: 0.6;
+    min-width: 3.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  &__summary-value {
+    color: $bpk-text-on-light-day;
+  }
+
+  &__summary-price {
+    color: $bpk-core-accent-day;
+    font-weight: 700;
+  }
+
+  &__summary-onwards {
+    color: $bpk-text-on-light-day;
+    opacity: 0.6;
+  }
+
+  // --- CTA button ---
+  &__cta {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    padding-top: 0.5rem;
+  }
+
+  // --- Trust strip ---
+  &__trust-strip {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.25rem;
+    padding: 1.25rem 0 0.5rem;
+    border-top: 1px solid $bpk-surface-highlight-day;
+  }
+
+  &__trust-item {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    color: $bpk-text-on-light-day;
+    opacity: 0.7;
+    font-size: 0.8125rem;
+  }
+
+  &__trust-icon {
+    fill: $bpk-core-accent-day;
+    flex-shrink: 0;
+  }
+}
